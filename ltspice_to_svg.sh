@@ -9,7 +9,8 @@ if [ "$#" -lt 1 ]; then
 fi
 
 # Set the Python path to include the project directory
-export PYTHONPATH=$PYTHONPATH:$(pwd)
+PYTHONPATH=$PYTHONPATH:$(pwd)
+export PYTHONPATH
 
 # Run the tool with all arguments passed to this script
 python src/ltspice_to_svg.py "$@"
