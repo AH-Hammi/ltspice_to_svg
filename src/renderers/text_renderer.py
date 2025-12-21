@@ -86,6 +86,10 @@ class TextRenderer(BaseRenderer):
         # Calculate actual font size
         font_size = self.base_font_size * self.SIZE_MULTIPLIERS.get(size_multiplier, self.SIZE_MULTIPLIERS[2])
         self.logger.debug(f"Calculated font size: {font_size}px")
+
+        # Check if we need to render this text
+        if justification == "Invisible":
+            return
         
         # Handle vertical text (rotated 90 degrees counter-clockwise)
         is_vertical = justification.startswith('V')
