@@ -2,6 +2,168 @@
 
 ## Current Tasks
 
+### [X] Version 0.2.0 Release Preparation
+- [X] Fix critical symbol rotation bugs (M90, M270 orientations)
+- [X] Add CLI version command support
+- [X] Enhance SVG output with metadata and pretty formatting
+- [X] Create comprehensive CHANGELOG.md
+- [X] Update version to 0.2.0 and status to Beta
+- [X] Build and test distribution packages
+- [X] Include CHANGELOG.md in package distribution
+
+### [X] Python Release Best Practices Implementation ✅ **COMPLETED v0.2.0**
+**Goal**: Implement missing Python release best practices to improve project maintainability and professionalism.
+
+#### Release Automation ✅ **COMPLETED**
+- [X] Create git tags for version releases
+  - [X] Tag v0.2.0 release
+  - [X] Set up semantic versioning tag format
+- [X] Set up GitHub Actions workflows
+  - [X] Configure PyPI trusted publishing with OIDC authentication
+  - [X] Create automated build and publish pipeline
+  - [X] Remove CI testing (Linux/LTspice compatibility issues)
+- [X] Implement automated PyPI publishing
+  - [X] Set up GitHub Actions workflow for PyPI publishing
+  - [X] Configure automated publishing on tag creation
+  - [X] Add PyPI trusted publishing configuration
+
+#### Project Governance ✅ **COMPLETED**
+- [X] Create SECURITY.md
+  - [X] Document vulnerability reporting process
+  - [X] Add security contact information
+  - [X] Define supported versions policy
+- [X] Create CONTRIBUTING.md
+  - [X] Document development environment setup
+  - [X] Add code style guidelines
+  - [X] Explain testing procedures and PR process
+- [X] Create publishing documentation
+  - [X] Document PyPI trusted publishing setup
+  - [X] Add GitHub environment configuration instructions
+  - [X] Create comprehensive release process guide
+
+#### Remaining Items for Future
+- [ ] Add CODE_OF_CONDUCT.md
+  - [ ] Use standard Contributor Covenant
+  - [ ] Adapt for project-specific needs
+- [ ] Create GitHub templates
+  - [ ] Issue templates for bug reports and feature requests
+  - [ ] Pull request template with checklist
+
+### [X] Enhanced Encoding Support ✅ **COMPLETED v0.2.0**
+- [X] Improve encoding detection for ASC and ASY parsers
+  - [X] Add support for UTF-8, UTF-16LE, ASCII, and latin1 encodings
+  - [X] Reorder encoding priority for better detection
+  - [X] Fix issue with µ (micro) symbol in component values
+  - [X] Reduce debug noise by showing errors only when all encodings fail
+- [X] Test encoding improvements
+  - [X] Verify µ character handling in test files
+  - [X] Confirm encoding detection works silently
+  - [X] Test with various file encodings
+
+#### Code Quality Improvements ⚠️ **FUTURE**
+- [ ] Set up pre-commit hooks
+  - [ ] Add code formatting (black, isort)
+  - [ ] Add linting (flake8, pylint)
+  - [ ] Add type checking (mypy)
+- [ ] Configure Dependabot
+  - [ ] Set up automated dependency updates
+  - [ ] Configure update frequency and scope
+- [ ] Implement single-source version management
+  - [ ] Move version to __init__.py or _version.py
+  - [ ] Update setup.py to read version dynamically
+  - [ ] Update CLI module to import version
+
+### [ ] NetlistSVG Compatibility Sprint 
+**Goal**: Adapt SVG output format to be compatible with netlistsvg skin definition format for better interoperability and more concise, readable output.
+
+#### Phase 1: CSS Classes Implementation ✅ **PRIORITY**
+- [ ] Design CSS class taxonomy for different element types
+  - [ ] Define classes for: `.symbol`, `.wire`, `.text`, `.flag`, `.shape`, `.connect`, `.detail`
+  - [ ] Research netlistsvg's class naming conventions for alignment
+  - [ ] Create comprehensive CSS class mapping for all our element types
+- [ ] Add CSS `<style>` block to SVG header
+  - [ ] Modify `SVGRenderer.create_drawing()` to include style definitions
+  - [ ] Define global styles matching our current inline style patterns
+  - [ ] Ensure styles are compatible with existing test expectations
+- [ ] Refactor renderers to use CSS classes
+  - [ ] Update `WireRenderer` to use classes instead of inline styles
+  - [ ] Update `ShapeRenderer` to use classes instead of inline styles  
+  - [ ] Update `SymbolRenderer` to use classes instead of inline styles
+  - [ ] Update `TextRenderer` to use classes instead of inline styles
+  - [ ] Update `FlagRenderer` to use classes instead of inline styles
+- [ ] Test CSS class implementation
+  - [ ] Run existing integration tests to ensure visual compatibility
+  - [ ] Verify file size reduction from removing repeated inline styles
+  - [ ] Check SVG readability improvement in generated files
+
+#### Phase 2: Port Metadata Enhancement ✅ **IMPLEMENT**  
+- [ ] Extract port information from parsed .asy symbols
+  - [ ] Review current symbol parsing code for pin/port data availability
+  - [ ] Identify which port information is already parsed vs needs extraction
+  - [ ] Map LTspice pin definitions to netlistsvg port format
+- [ ] Add port definition generation to symbol renderer
+  - [ ] Modify `SymbolRenderer.begin_symbol()` to accept port data
+  - [ ] Generate invisible `<g>` elements for each port with required attributes
+  - [ ] Calculate port positions relative to symbol bounds
+  - [ ] Determine appropriate `s:position` values ("left", "right", "top", "bottom")
+- [ ] Update symbol rendering pipeline
+  - [ ] Modify `SVGRenderer.render_symbols()` to pass port data to renderer  
+  - [ ] Ensure port definitions are included in symbol groups
+  - [ ] Test port metadata generation with different symbol types
+- [ ] Validate port metadata implementation
+  - [ ] Test with various symbol types (nmos, pmos, resistor, capacitor, etc.)
+  - [ ] Verify port coordinates are accurate within symbol bounds
+  - [ ] Check that port identifiers match expected values
+
+#### Phase 3: Dynamic Attributes (Optional) ⚠️ **FUTURE**
+- [ ] Add `s:attribute` support for component values  
+  - [ ] Identify which text elements should have dynamic attributes
+  - [ ] Add `s:attribute="value"` to component value text elements
+  - [ ] Add `s:attribute="ref"` to reference designator text elements
+- [ ] Extract component parameters from .asc files
+  - [ ] Review parsed schematic data for component parameters
+  - [ ] Map component attributes to appropriate s:attribute values
+- [ ] Ensure standalone viewability
+  - [ ] Verify text displays literal values when viewed outside netlistsvg
+  - [ ] Test that SVG files remain standalone viewable
+
+#### Testing and Validation
+- [ ] Create comprehensive test suite for netlistsvg compatibility
+  - [ ] Test CSS class generation and application
+  - [ ] Test port metadata accuracy and completeness
+  - [ ] Test dynamic attribute implementation (if implemented)
+- [ ] Validate compatibility with netlistsvg tools
+  - [ ] Test generated SVGs as potential skin components  
+  - [ ] Verify namespace and attribute compatibility
+  - [ ] Check for any validation issues with netlistsvg
+
+#### Documentation Updates
+- [ ] Update README with new output format features
+- [ ] Document CSS class usage and customization options
+- [ ] Add examples of netlistsvg compatibility features
+- [ ] Update API documentation for new renderer methods
+
+### [X] Enhance SVG Output with Symbol Metadata and Pretty Formatting
+- [X] Add pretty formatting to SVG output 
+  - [X] Research svgwrite's pretty printing capabilities
+  - [X] Implement `save(pretty=True)` parameter for readable SVG output
+  - [X] Test with actual schematic conversion
+- [X] Add custom namespace support for symbol metadata
+  - [X] Add `xmlns:s="https://github.com/nturley/netlistsvg"` namespace
+  - [X] Disable svgwrite validation for custom attributes (set `debug=False`)
+- [X] Add symbol type attributes to groups
+  - [X] Modify `begin_symbol()` to accept symbol name parameter
+  - [X] Add `s:type` attribute with actual symbol names
+  - [X] Update SVGRenderer to pass symbol names to SymbolRenderer
+- [X] Add symbol dimension attributes
+  - [X] Create method to calculate symbol dimensions from shapes
+  - [X] Add `s:width` and `s:height` attributes with calculated values
+  - [X] Handle all shape types (lines, rectangles, circles, arcs) in dimension calculation
+- [X] Fix viewbox calculation bug
+  - [X] Identified missing symbol inclusion in ViewboxCalculator
+  - [X] Added `_include_symbols()` method to process symbol positions
+  - [X] Updated `calculate()` method to include symbols in bounds calculation
+
 ### [X] Add viewbox margin and font option to rendering options
 - [X] Create a feature branch for rendering control options
 - [X] Add margin option to `RenderingConfig`
