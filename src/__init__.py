@@ -1,3 +1,1 @@
-"""
-LTspice to SVG converter package.
-""" 
+"""LTspice to SVG converter package."""

@@ -1,3 +1,1 @@
-"""
-Parsers for LTspice files.
-""" 
+"""Parsers for LTspice files."""

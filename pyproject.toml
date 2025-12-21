@@ -1,11 +1,119 @@
 [build-system]
-requires = ["setuptools>=42", "wheel"]
 build-backend = "setuptools.build_meta"
+requires = ["setuptools>=42", "wheel"]
 
 [project]
-name = "ltspice_to_svg"
+authors = [
+    { name = "Jianxun Zhu", email = "zhujianxun.bupt@gmail.com" },
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = [
+    "argcomplete>=3.6.2",
+    "svgwrite",
+]
 description = "Convert LTspice schematics to SVG format"
-readme = "README.md"
-requires-python = ">=3.6"
+keywords = ["circuit", "eda", "electronics", "ltspice", "schematic", "svg"]
 license = "MIT"
-dynamic = ["version", "dependencies", "classifiers", "keywords", "scripts", "authors"] 
+name = "ltspice_to_svg"
+readme = "README.md"
+requires-python = ">=3.13"
+urls = { "Homepage" = "https://github.com/Jianxun/ltspice_to_svg" }
+version = "0.1.1"
+
+[project.scripts]
+ltspice_to_svg = "src.ltspice_to_svg:main"
+
+[tool.setuptools.packages.find]
+include = ["src", "src.*"]
+where = ["src"]
+
+[tool.setuptools.package-data]
+src = ["renderers/flag_definitions/flags.json"]
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.31.0",
+    "ruff>=0.12.7",
+]
+docs = [
+    "sphinx-autodoc-typehints>=1.12.0",
+    "sphinx-markdown-tables>=0.0.16",
+    "sphinx-rtd-theme>=2.0.0",
+    "sphinx>=5.3.0",
+]
+test = [
+    "pytest-cov>=3.0.0",
+    "pytest>=7.0.1",
+]
+
+
+[tool.basedpyright]
+exclude = ["tests"]
+venvPath = ".venv"
+
+reportAny = "hint"
+reportExplicitAny = "hint"
+reportMissingTypeStubs = "hint"
+reportUnknownArgumentType = "hint"
+reportUnknownMemberType = "hint"
+reportUnknownParameterType = "hint"
+reportUnknownVariableType = "hint"
+reportUnusedCallResult = "hint"
+
+# Disable conflicting of duplicate rules of basedpyright with ruff
+reportImplicitStringConcatenation = false
+reportMissingParameterType = false
+reportUnusedImport = false
+
+
+[tool.coverage.run]
+omit = ["*/.venv/*", "*test/*"]
+
+[tool.pytest.ini_options]
+norecursedirs = "*/.venv/*"
+
+[tool.ruff]
+exclude = ["tests"]
+extend-exclude = ["docs"]
+line-length = 150
+
+[tool.ruff.lint]
+ignore = [
+    "ANN001",
+    "ANN201",
+    "ANN202",
+    "ANN401",
+    "BLE001",
+    "COM812",
+    "D100",
+    "D107",
+    "D203",
+    "D211",
+    "D213",
+    "D417",
+    "DTZ",
+    "EM102",
+    "ERA001",
+    "G004",
+    "LOG015",
+    "N818",
+    "PLR2004",
+    "PTH",
+    "PTH123",
+    "S101",
+    "T201",
+    "TRY003",
+]
+select = ["ALL"]
